@@ -14,5 +14,13 @@
   "icon": "💌",
   "url": "https://yaders643-prog.github.io/Correo.html",
   "image": "https://raw.githubusercontent.com/yaders643-prog/Imagenes-Templates/refs/heads/main/Correo.jpeg"
+},
+{
+  name: "Carta",
+  category: "Navidad",
+  description: "Una carta llena de sentimientos",
+  image: "https://raw.githubusercontent.com/yaders643-prog/Imagenes-Templates/refs/heads/main/Carta-trineo.jpeg",
+  icon: "💝",
+  url: "https://yaders643-prog.github.io/Carta-trineo.html"
 }
 ]
