@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yader Templates | Catálogo HTML</title>
+<meta name="author" content="Yader Sanchez">
+<meta name="description" content="Catálogo de plantillas HTML personalizadas con animaciones, música y dedicatorias. ¡Pedí tu plantilla personalizada!">
+<meta name="theme-color" content="#100c1c">
+<link rel="icon" href="https://raw.githubusercontent.com/yaders643-prog/favicons/1e55d8b47274b6f7d8a3b609d985a6d6ce22f383/IMG-20261125-WA1292.jpg">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;color:#fff;background:radial-gradient(ellipse at top left,#3b1835,transparent 50%),radial-gradient(ellipse at right,#291847,transparent 55%),#100c1c;min-height:100vh}header,main,footer{position:relative;z-index:1}header{display:flex;align-items:center;gap:12px;padding:16px 5%;border-bottom:1px solid #ffffff22;font-weight:700;font-size:20px}header img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #ff69ad}header span{color:#ff83b9}.hero{text-align:center;padding:48px 18px 28px}.hero h1{font-size:clamp(32px,6vw,60px);margin:0;background:linear-gradient(90deg,#ff81b7,#c68aff);background-clip:text;-webkit-background-clip:text;color:transparent}.hero p,.info p{color:#cfc1dc}.hero p{margin:12px 0 0}main{max-width:1200px;margin:auto;padding:0 18px 40px}input{display:block;width:min(100%,550px);margin:0 auto 18px;padding:15px 20px;border:1px solid #ffffff33;border-radius:30px;background:#261c35;color:white;font:inherit}input:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid #ff83b9;outline-offset:3px}.filters{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:26px}button{cursor:pointer;font:inherit;color:white;background:#21182e;border:1px solid #ffffff33;border-radius:25px;padding:8px 16px}button.active,.open{background:linear-gradient(135deg,#d63b86,#8947d4);border-color:transparent}#catalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px}.template{background:#21182e;border:1px solid #ffffff20;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}.cover{aspect-ratio:16/10;position:relative;display:grid;place-items:center;font-size:64px;background:linear-gradient(135deg,#53223e,#442b6a)}.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.info{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}.category{align-self:flex-start;color:#ff9cc8;background:#ff69ad22;border-radius:20px;padding:4px 11px;font-size:13px}.info h2,.info p{margin:0}.info p{flex:1;font-size:15px}.open{display:block;text-align:center;padding:12px;border-radius:12px;color:white;text-decoration:none;font-weight:600}#empty{text-align:center;color:#cfc1dc}.cta{text-align:center;padding:28px 15px;border:1px solid #ffffff20;border-radius:20px;background:#21182e;margin-top:30px}.cta a{display:inline-block;margin-top:12px;padding:12px 20px;border-radius:25px;background:#a72e68;color:white;text-decoration:none}footer{text-align:center;padding:24px;color:#cfc1dc;border-top:1px solid #ffffff22;font-size:14px}#particles{position:fixed;inset:0;overflow:hidden;pointer-events:none}.particle{position:absolute;bottom:-15px;width:4px;height:4px;background:#ff69ad;border-radius:50%;box-shadow:0 0 10px #ff69ad;animation:float 12s linear infinite}@keyframes float{0%{transform:translateY(0);opacity:0}20%{opacity:.7}100%{transform:translateY(-110vh);opacity:0}}@media(prefers-reduced-motion:reduce){#particles{display:none}}
+</style>
+</head>
+<body>
+<div id="particles" aria-hidden="true"></div>
+<header><img src="https://raw.githubusercontent.com/yaders643-prog/favicons/1e55d8b47274b6f7d8a3b609d985a6d6ce22f383/IMG-20261125-WA1292.jpg" alt="Logo"><div>Yader <span>Templates</span></div></header>
+<section class="hero"><h1>Mis plantillas HTML</h1><p>Diseños personalizados, animaciones y dedicatorias especiales. ❤️</p></section>
+<main>
+<input id="search" type="search" placeholder="🔍 Buscar una plantilla..." aria-label="Buscar plantilla">
+<div class="filters" id="filters"></div>
+<section id="catalog"></section>
+<p id="empty" hidden>No se encontraron plantillas.</p>
+<section class="cta"><h2>¿Querés tu propia plantilla? ❤️</h2><p>Pedí un diseño personalizado con tus nombres, mensajes y música favorita.</p><a href="https://github.com/yaders643-prog" target="_blank" rel="noopener noreferrer">Visitar mi perfil de GitHub ↗</a></section>
+</main>
+<footer>© <span id="year"></span> <strong>Yader Sanchez</strong><br>Todos los derechos reservados.</footer>
+<script>
+// Las plantillas se cargan desde plantillas.json.
+// Para agregar una nueva, editá ese archivo; no necesitás tocar este index.html.
+let templates = [];
+const catalog=document.getElementById("catalog"), filters=document.getElementById("filters"), search=document.getElementById("search");
+let selected="Todas";
+let categories=["Todas"];
+
+async function loadTemplates(){
+ try {
+  const response = await fetch("./plantillas.json?v=" + Date.now(), {cache:"no-store"});
+  if(!response.ok) throw new Error("No se pudo cargar plantillas.json");
+  const data = await response.json();
+  templates = Array.isArray(data) ? data : (Array.isArray(data.plantillas) ? data.plantillas : []);
+  categories = ["Todas", ...new Set(templates.map(t=>t.category).filter(Boolean))];
+  renderFilters();
+  render();
+ } catch(error) {
+  catalog.replaceChildren();
+  document.getElementById("empty").hidden = false;
+  document.getElementById("empty").textContent = "No se pudieron cargar las plantillas. Revisá que plantillas.json esté publicado junto al catálogo.";
+ }
+}
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+function renderFilters(){
+ filters.replaceChildren();
+ categories.forEach(c=>{
+  const b=document.createElement("button");b.textContent=c;b.classList.toggle("active",c===selected);b.setAttribute("aria-pressed",String(c===selected));
+  b.onclick=()=>{selected=c;renderFilters();render()};filters.append(b);
+ });
+}
+// Obtiene la imagen Open Graph de cada página mediante Microlink.
+// La primera consulta se guarda en memoria para no repetirla al filtrar.
+const previewCache = new Map();
+
+async function getPreview(url) {
+ if (previewCache.has(url)) return previewCache.get(url);
+
+ const task = (async () => {
+  try {
+   const endpoint = "https://api.microlink.io/?url=" +
+     encodeURIComponent(url) + "&meta=true";
+   const response = await fetch(endpoint);
+   if (!response.ok) return null;
+
+   const result = await response.json();
+   return result?.data?.image?.url || null;
+  } catch (error) {
+   return null;
+  }
+ })();
+
+ previewCache.set(url, task);
+ return task;
+}
+
+function addAutomaticPreview(cover, template) {
+ if (!template.url || !/^https?:\/\//i.test(template.url)) return;
+
+ getPreview(template.url).then(imageUrl => {
+  if (!imageUrl || !cover.isConnected) return;
+
+  const img = document.createElement("img");
+  img.className = "cover-image";
+  img.src = imageUrl;
+  img.alt = "Vista previa de " + template.name;
+  img.loading = "lazy";
+  img.onerror = () => img.remove();
+  cover.prepend(img);
+ });
+}
+
+function render(){
+ catalog.replaceChildren();
+ const q=norm(search.value.trim());
+ const list=templates.filter(t=>(selected==="Todas"||t.category===selected)&&norm(t.name+" "+t.category+" "+t.description).includes(q));
+ list.forEach(t=>{
+  const a=document.createElement("article");a.className="template";
+  const cover=document.createElement("div");cover.className="cover";cover.textContent=t.icon||"✨";
+  if(t.image){
+   const img=document.createElement("img");img.className="cover-image";img.src=t.image;img.alt=t.name;img.loading="lazy";img.onerror=()=>img.remove();cover.prepend(img);
+  } else {
+   addAutomaticPreview(cover,t);
+  }
+  const info=document.createElement("div");info.className="info";
+  const cat=document.createElement("span");cat.className="category";cat.textContent=t.category;
+  const title=document.createElement("h2");title.textContent=t.name;
+  const desc=document.createElement("p");desc.textContent=t.description;
+  const link=document.createElement("a");link.className="open";link.href=t.url;link.textContent="Ver plantilla ↗";link.target="_blank";link.rel="noopener noreferrer";
+  info.append(cat,title,desc,link);a.append(cover,info);catalog.append(a);
+ });
+ document.getElementById("empty").hidden=list.length>0;
+}
+search.addEventListener("input",render);
+document.getElementById("year").textContent=new Date().getFullYear();
+const particles=document.getElementById("particles");
+for(let i=0;i<25;i++){const p=document.createElement("span");p.className="particle";p.style.left=Math.random()*100+"%";p.style.animationDuration=8+Math.random()*12+"s";p.style.animationDelay=-Math.random()*15+"s";particles.append(p)}
+loadTemplates();
+</script>
+</body>
+</html>
