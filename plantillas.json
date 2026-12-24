@@ -7,20 +7,20 @@
     "url": "https://yaders643-prog.github.io/arbol-navidad.html",
     "image": "https://raw.githubusercontent.com/yaders643-prog/Imagenes-Templates/d4783271e7858ccd7101d8bf9f029b8a215cd38a/arbo-navidad.jpeg"
   },
-{
-  "name": "Carta",
-  "category": "Amor",
-  "description": "Una carta especial con un mensaje lleno de sentimientos.",
-  "icon": "💌",
-  "url": "https://yaders643-prog.github.io/Correo.html",
-  "image": "https://raw.githubusercontent.com/yaders643-prog/Imagenes-Templates/refs/heads/main/Correo.jpeg"
-},
-{
-  name: "Carta",
-  category: "Navidad",
-  description: "Una carta llena de sentimientos",
-  image: "https://raw.githubusercontent.com/yaders643-prog/Imagenes-Templates/refs/heads/main/Carta-trineo.jpeg",
-  icon: "💝",
-  url: "https://yaders643-prog.github.io/Carta-trineo.html"
-}
+  {
+    "name": "Carta",
+    "category": "Amor",
+    "description": "Una carta especial con un mensaje lleno de sentimientos.",
+    "icon": "💌",
+    "url": "https://yaders643-prog.github.io/Correo.html",
+    "image": "https://raw.githubusercontent.com/yaders643-prog/Imagenes-Templates/refs/heads/main/Correo.jpeg"
+  },
+  {
+    "name": "Carta trineo",
+    "category": "Navidad",
+    "description": "Una carta llena de sentimientos",
+    "image": "https://raw.githubusercontent.com/yaders643-prog/Imagenes-Templates/refs/heads/main/Carta-trineo.jpeg",
+    "icon": "💝",
+    "url": "https://yaders643-prog.github.io/Carta-trineo.html"
+  }
 ]
